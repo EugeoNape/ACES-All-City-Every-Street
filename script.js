@@ -4,16 +4,16 @@ const inventory = [
     { 
         name: "Tyler, The Creator Graphic Tee", 
         price: 750, 
-        imgFront: "Images/BlackFront.png",
-        imgBack: "Images/BlackBack.png",
+        imgFront: "BlackFront.png",
+        imgBack: "BlackBack.png",
         desc: "This sleek black streetwear tee features a stark black-and-white portrait of Tyler, the Creator on the front, paired with iconic lyrics from his track SWEET / I THOUGHT YOU WANTED TO DANCE across the back.",
         status: "Limited Stock Release"
     },
     { 
         name: "White Tee", 
         price: 750,       
-        imgFront: "Images/WhiteFront.png",
-        imgBack: "Images/WhiteBack.png",
+        imgFront: "WhiteFront.png",
+        imgBack: "WhiteBack.png",
         desc: "This crisp white streetwear tee features a bold royal blue lips graphic on the front accented by All City, Every Street typography, paired with a large, Y2K-inspired block-number motif across the back.",
         status: "New Drop Release"
     }
