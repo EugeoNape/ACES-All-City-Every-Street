@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACES | All City, Every Street</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=200;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="custom-toast" class="toast-container"></div>
+
+<!-- MOVING WORDS/MARQUEE -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span>Free Delivery within Metro Manila</span>
+            <span>New Drop 06.2026</span>
+            <span>All City, Every Street</span>
+            <span>Minimalist Essentials</span>
+            <span>Free Delivery within Metro Manila</span>
+            <span>New Drop 06.2026</span>
+            <span>All City, Every Street</span>
+            <span>Minimalist Essentials</span>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="navbar-brand-group">
+            <div class="logo" id="brand-logo">ACES</div>
+            <span id="admin-badge">(ADMIN PORTAL)</span>
+        </div>
+        <!-- MOBILE MENU SECTION -->
+        <button class="hamburger-btn" id="hamburger-btn" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+            <li class="theme-nav-item"><button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch to dark mode" title="Toggle light or dark mode">&#9675;</button></li>
+            <li><a href="#collection" class="nav-item-link" id="nav-collection">Collection</a></li>
+            <li><a href="#" id="open-favorites" class="nav-item-link">Favorites (<span id="fav-count">0</span>)</a></li>
+            <li><a href="#" id="open-history" class="nav-item-link">Orders (<span id="history-count">0</span>)</a></li>
+            <li><a href="#" id="open-auth" class="nav-item-link">Account <span id="user-status-dot">○</span></a></li>
+            <li><a href="#" id="open-bag" class="nav-item-link">Bag (<span id="cart-count">0</span>)</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>ALL CITY,<br>EVERY STREET</h1>
+            <p>Blending bold graphic statements, Y2K aesthetics, and clean minimalist fits, the brand creates versatile essentials engineered for everyday expression.</p>
+            <a href="#collection" class="explore-btn">Explore Collection</a>
+        </div>
+    </header>
+
+<!-- BACK TO TOP BUTTON -->
+    <button id="back-to-top-btn" aria-label="Back to top" title="Back to top">↑</button>
+
+    <main id="collection" class="collection-container">
+        <h2 class="section-title">ACES COLLECTION</h2>
+
+        <div class="product-grid" id="product-grid"></div>
+
+        <div id="admin-portal-main-view" class="admin-logs-view" style="margin-top: 60px; display: none;">
+            
+            <div class="admin-log-block">
+                <h4 class="admin-log-header">Customer Order Fulfillment Desk</h4>
+                <div id="admin-orders-log" class="admin-scrollable-log-heavy"></div>
+            </div>
+            
+            <div class="admin-log-block">
+                <div class="admin-log-title-row">
+                    <h4 class="admin-log-header">Customer Returns &amp; Reviews Log</h4>
+                    <button id="clear-feedback-log-btn" type="button" class="destructive-text-btn">Clear</button>
+                </div>
+                <div id="admin-feedback-log" class="admin-scrollable-log-heavy">
+                    <p class="admin-empty-log-text">No customer feedback responses tracked yet.</p>
+                </div>
+            </div>
+
+<!-- ACCOUNT MANAGEMENT -->
+            <div class="admin-log-block">
+                <h4 class="admin-log-header">Admin Account Provisioning</h4>
+                <form id="admin-creation-form" class="modal-form-layout" style="padding: 15px 0;">
+                    <label class="session-label">Admin Email Address</label>
+                    <input type="email" id="admin-reg-email" placeholder="e.g., manager@aces.com" required class="underlined-input">
+                    <label class="session-label">Admin Security Password</label>
+                    <input type="password" id="admin-reg-password" placeholder="••••••••" required class="underlined-input">
+                    <label class="session-label">Confirm Password</label>
+                    <input type="password" id="admin-reg-confirm-password" placeholder="••••••••" required class="underlined-input">
+                    <div class="password-rules-hint">
+                        <p class="pw-rule" id="admin-rule-uppercase">&#10005; At least 1 uppercase letter</p>
+                        <p class="pw-rule" id="admin-rule-lowercase">&#10005; At least 1 lowercase letter</p>
+                        <p class="pw-rule" id="admin-rule-number">&#10005; At least 1 number</p>
+                        <p class="pw-rule" id="admin-rule-chars">&#10005; Only letters, numbers, _ or - allowed</p>
+                        <p class="pw-rule" id="admin-rule-length">&#10005; Minimum 8 characters</p>
+                    </div>
+                    <button type="submit" class="primary-btn" style="margin-top: 15px; width: 100%;">Create Admin Account</button>
+                </form>
+                <div style="margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                    <p style="font-size: 0.6rem; color: var(--gray-mid); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">Danger Zone</p>
+                    <button id="reset-all-accounts-btn" type="button" class="destructive-outline-btn" style="width: 100%; padding: 10px; font-size: 0.6rem;">Reset All Accounts</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="auth-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-content standard-modal-width">
+            <span class="close-icon" id="close-auth">&times;</span>
+            
+            <div id="auth-logged-out-view">
+                <h3 id="auth-title-header" class="modal-header-title">Access Account</h3>
+                <form id="auth-submission-form" class="modal-form-layout">
+                    <label class="session-label">Email Address</label>
+                    <input type="email" id="auth-email-field" placeholder="Enter your email..." required class="underlined-input">
+                    <div id="register-phone-group" class="register-field-group" style="display:none;">
+                        <label class="session-label">Contact Number</label>
+                        <input type="tel" id="auth-phone-field" placeholder="e.g., 09171234567" inputmode="numeric" pattern="[0-9]*" class="underlined-input">
+                    </div>
+                    <label class="session-label">Password</label>
+                    <input type="password" id="auth-password-field" placeholder="Enter your password..." required class="underlined-input">
+                    <div id="register-confirm-group" class="register-field-group" style="display:none;">
+                        <label class="session-label">Confirm Password</label>
+                        <input type="password" id="auth-confirm-password-field" placeholder="Re-enter your password..." class="underlined-input">
+                        <div class="password-rules-hint">
+                            <p class="pw-rule" id="rule-uppercase">&#10005; At least 1 uppercase letter</p>
+                            <p class="pw-rule" id="rule-lowercase">&#10005; At least 1 lowercase letter</p>
+                            <p class="pw-rule" id="rule-number">&#10005; At least 1 number</p>
+                            <p class="pw-rule" id="rule-chars">&#10005; Only letters, numbers, _ or - allowed</p>
+                            <p class="pw-rule" id="rule-length">&#10005; Minimum 8 characters</p>
+                        </div>
+                    </div>
+                    <button type="submit" id="auth-primary-action-btn" class="primary-btn">Sign In Instance</button>
+                </form>
+                <div class="auth-alternative-toggle-footer">
+                    <p id="auth-toggle-view-trigger" style="cursor: pointer; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px;">Don't have an account? Register Now</p>
+                </div>
+            </div>
+
+            <div id="auth-logged-in-view" style="display: none; text-align: center;">
+                <h3 class="modal-header-title">Active Profile</h3>
+                <p id="authorized-client-label" style="font-size: 0.75rem; letter-spacing: 1px; margin-bottom: 25px; text-transform: uppercase; color: var(--gray-mid);"></p>
+                <button id="trigger-logout-intent-btn" class="primary-btn">Log Out</button>
+            </div>
+        </div>
+    </div>
+
+<!-- PRODUCT DETAILS SECTION -->
+    <div id="product-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-content large-modal-width">
+            <span class="close-icon" id="close-product">&times;</span>
+            <div class="product-modal-grid-layout">
+                <div class="product-gallery-workspace">
+                    <div class="primary-viewport-image-wrapper">
+                        <img id="modal-img" src="" alt="Catalog View">
+                    </div>
+                    <div class="thumbnail-strip-carousel">
+                        <img id="thumb-front" src="" alt="Front Thumbnail" class="thumb-node">
+                        <img id="thumb-back" src="" alt="Back Thumbnail" class="thumb-node">
+                    </div>
+                </div>
+                <div class="product-details-workspace">
+                    <span id="modal-status" class="product-badge-status-lbl"></span>
+                    <h2 id="modal-name" class="product-core-heading-title"></h2>
+                    <p id="modal-price" class="product-price-pricing-tag"></p>
+                    <p id="modal-desc" class="product-narrative-explanation"></p>
+                    
+                    <div class="variant-selection-group">
+                        <span class="variant-label">Select Color</span>
+                        <div class="color-options-row">
+                            <div class="color-dot" data-color="White" style="background-color: #ffffff; border: 1px solid #e5e5e5;"></div>
+                            <div class="color-dot" data-color="Black" style="background-color: #121212;"></div>
+                        </div>
+                    </div>
+
+                    <div class="variant-selection-group">
+                        <span class="variant-label">Select Size</span>
+                        <div class="size-options-row">
+                            <button class="size-btn" data-size="S">S</button>
+                            <button class="size-btn" data-size="M">M</button>
+                            <button class="size-btn" data-size="L">L</button>
+                            <button class="size-btn" data-size="XL">XL</button>
+                        </div>
+                        <a href="#" id="open-size-guide" class="size-guide-link">Size Guide &rsaquo;</a>
+                    </div>
+
+                    <div class="variant-selection-group">
+                        <span class="variant-label">Quantity</span>
+                        <div class="qty-counter-row">
+                            <button id="product-qty-minus" class="qty-control-btn">-</button>
+                            <span id="product-qty-display" class="qty-count-index-lbl">1</span>
+                            <button id="product-qty-plus" class="qty-control-btn">+</button>
+                        </div>
+                    </div>
+
+                    <div class="product-call-to-action-buttons-group">
+                        <button id="modal-add-btn" class="primary-btn">Add To Bag</button>
+                        <button id="modal-fav-btn" class="fav-btn">★</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- FAVORITES SECTION -->
+    <div id="favorites-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>My Favorites</h3>
+            <span class="close-icon" id="close-favorites-sidebar">&times;</span>
+        </div>
+        <div class="sidebar-content" id="favorites-items-container"></div>
+    </div>
+
+<!-- BAG SECTION -->
+    <div id="bag-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Shopping Bag</h3>
+            <span class="close-icon" id="close-bag">&times;</span>
+        </div>
+        <div class="sidebar-content" id="bag-items-container"></div>
+        <div class="sidebar-footer">
+            <div class="subtotal-breakdown-row">
+                <span>Estimated Subtotal</span>
+                <span id="bag-subtotal-lbl">₱0</span>
+            </div>
+            <button id="trigger-checkout-intent" class="primary-btn" style="width: 100%;">Proceed to Order Allocation</button>
+        </div>
+    </div>
+
+<!-- ORDER LOG SECTION -->
+    <div id="history-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Your Order Log</h3>
+            <div class="sidebar-header-actions">
+                <button id="clear-order-log-btn" type="button" class="destructive-text-btn" title="Clear all orders from log">Clear Log</button>
+                <span class="close-icon" id="close-history" style="position:static;">&times;</span>
+            </div>
+        </div>
+        <div class="sidebar-content" id="history-items-container"></div>
+    </div>
+
+    <div id="checkout-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-content standard-modal-width">
+            <span class="close-icon" id="close-checkout-modal">&times;</span>
+            <h3 class="modal-header-title">Secure Checkout</h3>
+
+<!-- CHECK OUT PROCESS SECTION      -->
+            <div class="checkout-layout-sections">
+                <div class="checkout-form-section">
+                    <h4 class="checkout-section-heading">1. Order Allocation Summary</h4>
+                    <div id="checkout-order-items" style="max-height: 150px; overflow-y: auto; margin-bottom: 15px;"></div>
+                    <div id="promo-discount-row" style="display:none; justify-content: space-between; font-size: 0.7rem; padding: 4px 0; color: #22543d;">
+                        <span id="promo-discount-label">Discount</span>
+                        <span id="promo-discount-amount">-₱0</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 0.75rem; padding-top: 5px; border-top: 1px solid var(--border-color);">
+                        <span>TOTAL AMOUNT DUE</span>
+                        <span id="checkout-order-total">₱0</span>
+                    </div>
+                </div>
+
+                <div class="checkout-form-section">
+                    <h4 class="checkout-section-heading">2. Payment Method</h4>
+                    <div class="payment-method-static-box">
+                        <span class="payment-cod-dot">●</span>
+                        <span class="payment-cod-text">Cash on Delivery (COD)</span>
+                    </div>
+                </div>
+
+                <div class="checkout-form-section">
+                    <h4 class="checkout-section-heading">3. Promo Code</h4>
+                    <div class="promo-code-row">
+                        <input type="text" id="promo-code-input" placeholder="Enter promo code..." class="underlined-input promo-input" style="margin-bottom:0; flex:1;" autocomplete="off">
+                        <button type="button" id="apply-promo-btn" class="promo-apply-btn">Apply</button>
+                    </div>
+                    <p id="promo-feedback-msg" class="promo-feedback-msg" style="display:none;"></p>
+                </div>
+
+                <div class="checkout-form-section">
+                    <h4 class="checkout-section-heading">4. Delivery Logistics</h4>
+                    <form id="checkout-shipping-form" class="modal-form-layout">
+                        <label class="session-label">Full Name</label>
+                        <input type="text" id="checkout-customer-name" placeholder="John Doe" minlength="2" maxlength="50" required class="underlined-input">
+                        
+                        <label class="session-label">Mobile Contact Number</label>
+                        <input type="tel" id="checkout-customer-phone" placeholder="e.g., 0917XXXXXXX" minlength="10" maxlength="11" pattern="\d{10,11}" inputmode="numeric" required class="underlined-input">
+                        
+                        <label class="session-label">Street Address / Building</label>
+                        <input type="text" id="checkout-delivery-street" placeholder="e.g., 123 Main St, Brgy 1" minlength="5" maxlength="50" required class="underlined-input">
+
+                        <label class="session-label">City</label>
+                        <input type="text" id="checkout-delivery-city" placeholder="e.g., Makati City" minlength="3" maxlength="50" required class="underlined-input">
+
+                        <label class="session-label">Postal Code</label>
+                        <input type="text" id="checkout-delivery-postal" placeholder="e.g., 1200" minlength="4" maxlength="4" pattern="\d{4}" inputmode="numeric" required class="underlined-input">
+                        
+                        <div class="checkout-action-grid-buttons" style="margin-top: 20px;">
+                            <button type="submit" class="primary-btn">Complete Purchase</button>
+                            <button type="button" id="cancel-checkout-btn" class="fav-btn">Return</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- REVIEW SECTION -->
+    <div id="review-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-content standard-modal-width feedback-modal-container">
+            <span class="close-icon feedback-close-btn" id="close-review-modal">&times;</span>
+            <h3 class="modal-header-title" style="text-align: center;">Write a Product Review</h3>
+            <p id="review-modal-product-name" style="font-size: 0.7rem; color: var(--gray-mid); margin-bottom: 15px; text-transform: uppercase; text-align: center;"></p>
+            <form id="review-submission-form" class="modal-form-layout">
+                <div class="interactive-star-rating-row" id="star-rating-row-container">
+                    <span class="star-node" data-value="1">☆</span>
+                    <span class="star-node" data-value="2">☆</span>
+                    <span class="star-node" data-value="3">☆</span>
+                    <span class="star-node" data-value="4">☆</span>
+                    <span class="star-node" data-value="5">☆</span>
+                </div>
+                <textarea id="review-comment-field" placeholder="Write an optional feedback comment..." class="underlined-textarea" rows="3" style="resize: none;"></textarea>
+                <button type="submit" class="primary-btn">Submit Product Review</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="refund-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-content standard-modal-width feedback-modal-container">
+            <span class="close-icon feedback-close-btn" id="close-refund-modal">&times;</span>
+            <h3 class="modal-header-title" style="text-align: center;">File Refund Request</h3>
+            <p id="refund-modal-product-name" style="font-size: 0.7rem; color: var(--gray-mid); margin-bottom: 15px; text-transform: uppercase; text-align: center;"></p>
+            <form id="refund-submission-form" class="modal-form-layout">
+                <label class="session-label">Reason for Refund</label>
+                <select id="refund-reason-dropdown" required class="underlined-input" style="border-radius: 0; background: transparent; color: inherit;">
+                    <option value="" disabled selected>Select a reason...</option>
+                    <option value="Sizing Issue">Incorrect Size Delivered</option>
+                    <option value="Item Damaged or Defective">Item Damaged or Defective</option>
+                    <option value="Product Diverges From Description">Product Diverges From Description</option>
+                    <option value="Changed My Mind">Changed My Mind</option>
+                </select>
+                <textarea id="refund-comment-field" placeholder="Write an optional feedback comment..." class="underlined-textarea" rows="3" style="resize: none;"></textarea>
+                <button type="submit" class="primary-btn">Submit Refund Request</button>
+            </form>
+        </div>
+    </div>
+
+<!-- LOG OUT CONFIRMATION -->
+    <div id="logout-confirm-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-content standard-modal-width text-center-alignment">
+            <h3 class="modal-header-title">Log Out</h3>
+            <p class="logout-description-prompt-text">Are you sure you want to log out of your profile instance?</p>
+            <div class="logout-action-grid-buttons">
+                <button id="confirm-logout-btn" class="primary-btn">Yes, Log Out</button>
+                <button id="cancel-logout-btn" class="fav-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="action-confirm-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-content standard-modal-width text-center-alignment">
+            <button id="close-action-confirm-btn" class="close-icon modal-close-button" type="button" aria-label="Close confirmation">&times;</button>
+            <h3 id="action-confirm-title" class="modal-header-title">Confirm Action</h3>
+            <p id="action-confirm-message" class="logout-description-prompt-text"></p>
+            <div class="logout-action-grid-buttons confirmation-action-buttons">
+                <button id="confirm-action-btn" class="primary-btn" type="button">Yes</button>
+                <button id="cancel-action-btn" class="fav-btn" type="button">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIZE GUIDE SECTION -->
+    <div id="size-guide-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-content standard-modal-width">
+            <span class="close-icon" id="close-size-guide">&times;</span>
+            <h3 class="modal-header-title">Size Guide</h3>
+            <p style="font-size: 0.65rem; color: var(--gray-mid); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">All measurements are in centimeters (cm)</p>
+            <div class="size-guide-table-wrapper">
+                <table class="size-guide-table">
+                    <thead>
+                        <tr>
+                            <th>Size</th>
+                            <th>Chest</th>
+                            <th>Length</th>
+                            <th>Shoulder</th>
+                            <th>Sleeve</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>S</td><td>96 – 100</td><td>67</td><td>43</td><td>20</td></tr>
+                        <tr><td>M</td><td>100 – 104</td><td>70</td><td>45</td><td>21</td></tr>
+                        <tr><td>L</td><td>104 – 108</td><td>73</td><td>47</td><td>22</td></tr>
+                        <tr><td>XL</td><td>108 – 112</td><td>76</td><td>49</td><td>23</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="size-guide-tip">
+                <p>&#9432; For a relaxed fit, size up. For an oversized look, go two sizes up. Measurements may vary &plusmn;1 cm.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEWSLETTER SECTION -->
+    <section class="newsletter-section">
+        <div class="newsletter-inner">
+            <div class="newsletter-text">
+                <h3 class="newsletter-heading">Stay in the Loop</h3>
+                <p class="newsletter-sub">Be the first to know about new drops, restocks, and exclusive releases.</p>
+            </div>
+            <form id="newsletter-form" class="newsletter-form">
+                <input type="email" id="newsletter-email" placeholder="Enter your email address" required class="newsletter-input">
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+    
+<!-- FOOTER SECTION -->
+    <footer>
+        <div class="footer-logo">ACES</div>
+        <p class="copy">&copy; 2026 ACES. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
